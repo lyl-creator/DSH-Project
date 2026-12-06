@@ -8,6 +8,7 @@ dependencies = [
     "pandas>=3.1.2",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
+    "torch>=2.14.1",
 ]
 
 [dependency-groups]
@@ -15,3 +16,13 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
